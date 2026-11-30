@@ -82,6 +82,7 @@ Aplicación web privada para enviar enlaces, notas, fotos y archivos (hasta 20 M
   volver a la app y cada minuto en primer plano con conexión.
 
 ## 6. Cambios realizados
+- 30/11/2026: eliminada `.github/dependabot.yml` a petición del usuario para desactivar las actualizaciones automáticas de versiones de npm y GitHub Actions. No se modifican la configuración de avisos de seguridad, las dependencias instaladas ni la aplicación desplegada. La configuración anterior sigue recuperable en Git.
 - 25/11/2026: modo de selección en la bandeja para fotos y archivos, con limpieza al filtrar, confirmación única de borrado, reintentos de fallos parciales y parada por sesión caducada. ZIP generado en cliente con fflate sin recompresión, límite de 100 MB comprobado durante la lectura, nombres seguros y cancelación. Sondeo protegido frente a respuestas antiguas que reintroducían archivos borrados. Sin nuevas rutas ni migraciones; documentación y 26 pruebas nuevas. Trabajo aislado en `codex/seleccion-bandeja`, conservando la documentación pendiente del directorio original.
 - 18/11/2026: proyecto movido a `C:\Users\zakaria\Documents\NEGOCIOS\puente`.
 - 18/11/2026: decisión de migrar a Cloudflare; creación de la base de datos D1 y del esquema adaptado a SQLite.
@@ -133,7 +134,7 @@ Aplicación web privada para enviar enlaces, notas, fotos y archivos (hasta 20 M
 - Cada sesión tiene un `public_id` aleatorio de 16 bytes: permite listarla y cerrarla sin enviar el token al navegador. No es un secreto, pero tampoco autentica.
 - Recuperación sin correo ni servicios de terceros: el código se muestra una sola vez y solo se guarda su hash PBKDF2. Conviene guardarlo en un gestor de contraseñas; quien lo pierde y no tiene sesión activa no puede recuperar el acceso automáticamente.
 - La caducidad se elige por envío entre 1 hora, 24 horas y 7 días. 24 horas sigue siendo el valor por defecto; el Worker valida el plazo y calcula la fecha, y guarda el plazo para recuperarlo al desfijar.
-- Los saltos mayores de dependencias se revisan a mano: Vite, Vitest y el plugin de React deben actualizarse juntos y un salto puede romper la compilación. Dependabot sigue trayendo solo las versiones menores.
+- Las actualizaciones de dependencias se revisan a mano desde el 30/11/2026: se han desactivado las propuestas automáticas de versiones de Dependabot. Vite, Vitest y el plugin de React deben revisarse conjuntamente en los saltos mayores, porque pueden romper la compilación. Los avisos de seguridad no se han modificado.
 
 ## 8. Pruebas verificadas
 - 25/11/2026: 86 pruebas y compilación de producción correctas. Navegador local a 1440 y 390 px: selección por casilla/imagen, filtros que limpian selección, ZIP descargado y extraído con originales intactos, confirmación con foco en Cancelar y cierre por Escape. Datos ficticios en D1/KV locales; sin usar cuentas o archivos de producción.
