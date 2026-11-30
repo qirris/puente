@@ -59,6 +59,7 @@
 - [ ] Volver a iniciar sesión (se invalidó la sesión anterior por precaución) y probar el envío entre móvil y ordenador.
 
 ## Mantenimiento
+- [x] Quitar las actualizaciones automáticas de versiones de Dependabot para npm y GitHub Actions, sin cambiar los avisos de seguridad (30/11/2026).
 - [x] Publicar la versión v1.1.1 con la corrección del auto-zoom.
 - [x] Activar la protección estricta de `master` (`enforce_admins`).
 - [ ] Revisar de forma manual los saltos mayores de dependencias.
